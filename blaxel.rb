@@ -5,12 +5,12 @@
 class Blaxel < Formula
   desc ""
   homepage "https://www.blaxel.ai"
-  version "0.1.132"
+  version "0.1.133"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.132/blaxel_Darwin_x86_64.tar.gz"
-      sha256 "1f16205b2ef717fe9a28467625f2421778c4a1b8c058dad87063b0a1dc331cbc"
+      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.133/blaxel_Darwin_x86_64.tar.gz"
+      sha256 "6df1da1e5ad12ca05ea324b5ee9d2adc9207203d57dc93eb2539867e0a49a4f4"
 
       define_method(:install) do
         bin.install "blaxel"
@@ -18,8 +18,8 @@ class Blaxel < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.132/blaxel_Darwin_arm64.tar.gz"
-      sha256 "231b661e379cf72a607b1d12293ab6538d85976b2b0f31ef96f6df90f1bf46fd"
+      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.133/blaxel_Darwin_arm64.tar.gz"
+      sha256 "b1ae296a162aebf73274a9e8d1f2775a0674d6ad24caf97462d8d7f916fe8fb3"
 
       define_method(:install) do
         bin.install "blaxel"
@@ -30,16 +30,16 @@ class Blaxel < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.132/blaxel_Linux_x86_64.tar.gz"
-      sha256 "2ad408680659864631b65f183654f3e4480f5072e93f7727f3052b2cd77b2c4c"
+      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.133/blaxel_Linux_x86_64.tar.gz"
+      sha256 "d63af771048b225e8f71c7409166f2a024b145abb4e808198c1f7aac6015366f"
       define_method(:install) do
         bin.install "blaxel"
         bin.install_symlink "blaxel" => "bl"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.132/blaxel_Linux_arm64.tar.gz"
-      sha256 "25cdd3dc206371564a76fcf6091a02c13bdbafc16e9d95a504ddb153a00210fc"
+      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.133/blaxel_Linux_arm64.tar.gz"
+      sha256 "84dae8cc48819be3b4ab1f48fef75819e4fce68b2f5d18d1801e9ea1861b0900"
       define_method(:install) do
         bin.install "blaxel"
         bin.install_symlink "blaxel" => "bl"
