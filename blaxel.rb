@@ -5,12 +5,12 @@
 class Blaxel < Formula
   desc ""
   homepage "https://www.blaxel.ai"
-  version "0.1.133"
+  version "0.1.134"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.133/blaxel_Darwin_x86_64.tar.gz"
-      sha256 "6df1da1e5ad12ca05ea324b5ee9d2adc9207203d57dc93eb2539867e0a49a4f4"
+      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.134/blaxel_Darwin_x86_64.tar.gz"
+      sha256 "e6b74ce324b08270badd876b727b320b8b85c419768ff30031a89766cab8dec3"
 
       define_method(:install) do
         bin.install "blaxel"
@@ -18,8 +18,8 @@ class Blaxel < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.133/blaxel_Darwin_arm64.tar.gz"
-      sha256 "b1ae296a162aebf73274a9e8d1f2775a0674d6ad24caf97462d8d7f916fe8fb3"
+      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.134/blaxel_Darwin_arm64.tar.gz"
+      sha256 "50f0c7d871eb73c29118a1171137dc6d7a3eff21741f964f3fc1989101c2ffb0"
 
       define_method(:install) do
         bin.install "blaxel"
@@ -30,16 +30,16 @@ class Blaxel < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.133/blaxel_Linux_x86_64.tar.gz"
-      sha256 "d63af771048b225e8f71c7409166f2a024b145abb4e808198c1f7aac6015366f"
+      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.134/blaxel_Linux_x86_64.tar.gz"
+      sha256 "d080ab48582c40f3edc86d18f8ebeb260bac7bb102c70c28113eb57352441bb9"
       define_method(:install) do
         bin.install "blaxel"
         bin.install_symlink "blaxel" => "bl"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.133/blaxel_Linux_arm64.tar.gz"
-      sha256 "84dae8cc48819be3b4ab1f48fef75819e4fce68b2f5d18d1801e9ea1861b0900"
+      url "https://github.com/blaxel-ai/toolkit/releases/download/v0.1.134/blaxel_Linux_arm64.tar.gz"
+      sha256 "7f19bedcea8f3064d187763f4c65e7269fa6e68c7e2710662b4e66829cc50e31"
       define_method(:install) do
         bin.install "blaxel"
         bin.install_symlink "blaxel" => "bl"
@@ -51,13 +51,13 @@ class Blaxel < Formula
     <<~EOS
       Blaxel is a tool to ship AI agents that never slack.
 
-      Finish setting up Blaxel: install the skills and MCP servers for your
-      coding agents (Claude Code, Codex, Cursor, ...) and log in:
+      Finish setting up Blaxel: log in and approve the skills and MCP servers
+      for your coding agents (Claude Code, Codex, Cursor, ...):
         bl setup
 
-      Otherwise the Blaxel skills are installed the first time you run any bl
-      command after installation or upgrade (BL_INSTALL_SKILLS=false skips them).
-      bl upgrade also refreshes the skills. Installation failures never block the CLI.
+      Nothing is added to your coding agents until you approve it. Skills and
+      MCP servers you installed are refreshed after an upgrade
+      (BL_INSTALL_SKILLS=false or BL_INSTALL_MCP=false skips that).
     EOS
   end
 end
